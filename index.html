@@ -101,7 +101,7 @@ footer{text-align:center;font-size:16px;color:var(--mute);padding:28px 16px 40px
 
 <main class="card">
   <p class="lead">請填寫姓名，並勾選您<em class="hl">可以</em>幫忙選務工作的<em class="hl-b">下課時段</em>。</p>
-  <p class="note"><span><mark>可複選</mark>，哪一節可以就打勾。我們會再統一調整與分配，<em class="hl">勾了七節不代表七節都會排您</em>，請放心勾選！</span></p>
+  <p class="note"><span><mark>可複選</mark>，哪一節可以就打勾。我們會再統一調整與分配，<em class="hl">全部勾選不代表每個時段都會排您</em>，請放心勾選！</span></p>
 
   <form id="f" autocomplete="off">
     <div class="sec">
@@ -131,13 +131,15 @@ footer{text-align:center;font-size:16px;color:var(--mute);padding:28px 16px 40px
 // ▼ 部署 Apps Script 網頁應用程式後，把 /exec 網址貼在這裡
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbykRaAqFskQ1hMXTcW4ZVXzzBxyDRzRt9cIkLsGZn5nuoGJdlrLtDZjZGWpJon7pNJ6Rw/exec';
 
+// [送出的代號, 顯示名稱, 時間, 附註]
 const SLOTS = [
-  [1,'09:10–09:20'],[2,'10:05–10:15'],[3,'11:00–11:10'],[4,'11:55–13:20'],
-  [5,'14:05–14:15'],[6,'15:00–15:10'],[7,'15:55–16:05']
+  [1,'第 1 節下課','09:10–09:20'],[2,'第 2 節下課','10:05–10:15'],[3,'第 3 節下課','11:00–11:10'],
+  [4,'第 4 節下課','11:55–13:20','午餐・午休'],[8,'午休結束','13:10–13:20'],
+  [5,'第 5 節下課','14:05–14:15'],[6,'第 6 節下課','15:00–15:10'],[7,'第 7 節下課','15:55–16:05']
 ];
 const $ = id => document.getElementById(id);
-$('slots').innerHTML = SLOTS.map(([p,t]) =>
-  `<label class="slot"><input type="checkbox" value="${p}"><span><b>第 ${p} 節下課</b><small>${t}</small>${p===4?'<em>午餐・午休</em>':''}</span></label>`).join('');
+$('slots').innerHTML = SLOTS.map(([p,n,t,x]) =>
+  `<label class="slot"><input type="checkbox" value="${p}"><span><b>${n}</b><small>${t}</small>${x?`<em>${x}</em>`:''}</span></label>`).join('');
 const boxes = () => [...document.querySelectorAll('#slots input')];
 const updCount = () => { $('count').innerHTML = `已勾選 <b>${boxes().filter(b=>b.checked).length}</b> 節`; };
 $('slots').addEventListener('change', updCount);
