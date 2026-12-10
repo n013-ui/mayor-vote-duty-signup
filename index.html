@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南崁國中小市長投票｜選務支援時段登記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1b1b1f,#ececef);--mute:light-dark(#5d5f66,#a3a5ad);--line:light-dark(#dcdde1,#34363c);--card:light-dark(#f6f6f8,#1d1e22);--acc:light-dark(#b3261e,#ff7a70);--accbg:light-dark(#fbeceb,#3a1d1b);--ok:light-dark(#1d6b3a,#7fd59e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.tag{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.date{background:var(--acc);color:#fff;font-weight:700;padding:2px 12px;border-radius:6px}
+.ev{border:1.5px solid var(--acc);color:var(--acc);font-weight:700;padding:1px 10px;border-radius:6px;font-size:15px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 20px}
+.note{background:var(--accbg);border-radius:10px;padding:12px 16px;margin:0 0 28px;font-size:15px}
+.f{display:block;font-weight:700;margin:0 0 8px}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:0 0 10px}
+.slot{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
+.slot input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:0}
+.slot:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+.slot:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.slot span{display:flex;flex-direction:column;line-height:1.3}
+.slot b{font-weight:700}
+.slot small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec{margin:0 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 24px;border-radius:10px;border:0;cursor:pointer}
+.primary{background:var(--acc);color:#fff}.primary:disabled{opacity:.5;cursor:default}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:2px}
+.msg{font-size:15px;color:var(--mute)}.msg.ok{color:var(--ok);font-weight:700}.msg.err{color:var(--acc);font-weight:700}
+.hint{font-size:14px;color:var(--mute);margin:12px 0 0}
+footer{margin-top:40px;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.slot{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="tag"><span class="date">1/7（四）</span><span class="ev">模擬國家課程</span></div>
+  <h1>南崁國中小市長投票<br>選務工作支援時段登記</h1>
+  <p class="lead">請填姓名，並勾選您<strong>可以</strong>幫忙選務工作的下課時段。</p>
+  <p class="note">可複選，哪一節可以就打勾。我們會再統一調整與分配，<strong>勾了七節不代表七節都會排您</strong>，請放心勾選。</p>
+
+  <form id="f" autocomplete="off">
+    <div class="sec">
+      <label class="f" for="name">姓名</label>
+      <input id="name" type="text" placeholder="請輸入全名" required maxlength="30">
+    </div>
+    <div class="sec">
+      <span class="f">可支援的下課時段</span>
+      <div class="grid" id="slots"></div>
+      <div class="row">
+        <button type="button" class="ghost" id="all">全選</button>
+        <button type="button" class="ghost" id="none">清除</button>
+      </div>
+    </div>
+    <div class="row">
+      <button type="submit" class="primary" id="send">送出</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+    <p class="hint">要修改：輸入同樣的姓名，會自動帶出您先前的勾選，改好再按「送出」即可更新。</p>
+  </form>
+  <footer>南崁國中 註冊組</footer>
+</main>
+
+<script>
+{
+// ▼ 部署 Apps Script 網頁應用程式後，把 /exec 網址貼在這裡
+const GAS_URL = 'PASTE_GAS_WEB_APP_URL_HERE';
+
+const SLOTS = [
+  [1,'09:10–09:20'],[2,'10:05–10:15'],[3,'11:00–11:10'],[4,'11:55–13:20'],
+  [5,'14:05–14:15'],[6,'15:00–15:10'],[7,'15:55–16:05']
+];
+const $ = id => document.getElementById(id);
+$('slots').innerHTML = SLOTS.map(([p,t]) =>
+  `<label class="slot"><input type="checkbox" value="${p}"><span><b>第 ${p} 節下課</b><small>${t}${p===4?'（午休）':''}</small></span></label>`).join('');
+const boxes = () => [...document.querySelectorAll('#slots input')];
+$('all').onclick = () => boxes().forEach(b => b.checked = true);
+$('none').onclick = () => boxes().forEach(b => b.checked = false);
+const msg = (t, c='') => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + c; };
+const ready = GAS_URL.startsWith('https://script.google.com/');
+if (!ready) msg('表單尚未開放', 'err');
+
+let lastLookup = '';
+$('name').addEventListener('change', async () => {
+  const name = $('name').value.trim();
+  if (!ready || !name || name === lastLookup) return;
+  lastLookup = name;
+  try {
+    const r = await fetch(GAS_URL + '?name=' + encodeURIComponent(name)).then(r => r.json());
+    if (r.found && $('name').value.trim() === name) {
+      boxes().forEach(b => b.checked = r.slots.includes(+b.value));
+      msg('已帶出您先前的登記，可修改後再送出');
+    }
+  } catch (e) {}
+});
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('name').value.trim();
+  const slots = boxes().filter(b => b.checked).map(b => +b.value);
+  if (!name) { msg('請填寫姓名', 'err'); $('name').focus(); return; }
+  if (!slots.length) { msg('請至少勾選一個時段', 'err'); return; }
+  if (!ready) { msg('表單尚未開放', 'err'); return; }
+  $('send').disabled = true; msg('送出中…');
+  try {
+    const r = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ name, slots })
+    }).then(r => r.json());
+    if (r.ok) msg(r.updated ? '已更新您的登記，謝謝！' : '已送出，謝謝您！', 'ok');
+    else msg('送出失敗：' + (r.error || '請稍後再試'), 'err');
+  } catch (err) {
+    msg('送出失敗，請檢查網路後再試', 'err');
+  }
+  $('send').disabled = false;
+});
+}
+</script>
+</body>
+</html>
