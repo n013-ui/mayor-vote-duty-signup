@@ -5,69 +5,126 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>南崁國中小市長投票｜選務支援時段登記</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1b1b1f,#ececef);--mute:light-dark(#5d5f66,#a3a5ad);--line:light-dark(#dcdde1,#34363c);--card:light-dark(#f6f6f8,#1d1e22);--acc:light-dark(#b3261e,#ff7a70);--accbg:light-dark(#fbeceb,#3a1d1b);--ok:light-dark(#1d6b3a,#7fd59e)}
+:root{
+  --red:#b3261e;--red-d:#8c1c16;--red-bg:#fdeeed;
+  --blue:#1a56a8;--blue-bg:#e9f1fc;
+  --ok:#1d6b3a;--ok-bg:#e7f5ec;
+  --ink:#1b1b1f;--mute:#55575e;--line:#d9dbe0;--page:#f3f4f6;--card:#ffffff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --red:#ff7a70;--red-d:#ffb4ad;--red-bg:#3a1d1b;
+  --blue:#8ab4ff;--blue-bg:#1a2740;
+  --ok:#7fd59e;--ok-bg:#16301f;
+  --ink:#eeeef1;--mute:#b0b2ba;--line:#3a3c42;--page:#111214;--card:#1c1d21;
+}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:640px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.tag{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.date{background:var(--acc);color:#fff;font-weight:700;padding:2px 12px;border-radius:6px}
-.ev{border:1.5px solid var(--acc);color:var(--acc);font-weight:700;padding:1px 10px;border-radius:6px;font-size:15px}
-h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
-.lead{color:var(--mute);margin:0 0 20px}
-.note{background:var(--accbg);border-radius:10px;padding:12px 16px;margin:0 0 28px;font-size:15px}
-.f{display:block;font-weight:700;margin:0 0 8px}
-input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:0 0 10px}
-.slot{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
-.slot input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:0}
-.slot:has(input:checked){border-color:var(--acc);background:var(--accbg)}
-.slot:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent)}
-.slot span{display:flex;flex-direction:column;line-height:1.3}
-.slot b{font-weight:700}
-.slot small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sec{margin:0 0 24px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button{font:inherit;font-weight:700;min-height:48px;padding:0 24px;border-radius:10px;border:0;cursor:pointer}
-.primary{background:var(--acc);color:#fff}.primary:disabled{opacity:.5;cursor:default}
-.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
-button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:2px}
-.msg{font-size:15px;color:var(--mute)}.msg.ok{color:var(--ok);font-weight:700}.msg.err{color:var(--acc);font-weight:700}
-.hint{font-size:14px;color:var(--mute);margin:12px 0 0}
-footer{margin-top:40px;font-size:13px;color:var(--mute)}
-@media (prefers-reduced-motion:reduce){.slot{transition:none}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.7 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+
+/* 頁首色帶 */
+.hero{background:linear-gradient(135deg,#b3261e,#7d1712);color:#fff;padding:clamp(28px,6vw,56px) max(5vw,18px) clamp(64px,9vw,96px)}
+.hero-in{max-width:820px;margin:0 auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-weight:700;font-size:17px;padding:4px 14px;border-radius:999px;background:#fff;color:#b3261e}
+.tag.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+h1{margin:0;font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.2;text-wrap:balance}
+h1 small{display:block;font-size:.62em;font-weight:700;opacity:.92;margin-bottom:4px}
+
+/* 主卡片 */
+.card{max-width:820px;margin:calc(-1 * clamp(40px,6vw,64px)) auto 0;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:clamp(22px,4vw,40px)}
+@media (max-width:600px){.card{margin-inline:12px;border-radius:14px}}
+.lead{font-size:clamp(19px,2.6vw,21px);margin:0 0 16px}
+.note{display:flex;gap:12px;background:var(--red-bg);border-left:6px solid var(--red);border-radius:10px;padding:14px 18px;margin:0 0 32px;font-size:18px}
+.hl{color:var(--red);font-weight:700;font-style:normal}
+.hl-b{color:var(--blue);font-weight:700;font-style:normal}
+mark{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inherit;font-weight:700;padding:0 2px}
+@media (prefers-color-scheme:dark){mark{background:linear-gradient(transparent 55%,#6b5600 55%)}}
+
+.sec{margin:0 0 30px}
+.f{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:900;font-size:21px;margin:0 0 12px}
+.f .step{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-size:17px;flex:none;align-self:center}
+.f .sub{font-weight:500;font-size:17px;color:var(--mute)}
+input[type=text]{width:100%;font:inherit;font-size:20px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]::placeholder{color:var(--mute);opacity:.7}
+input[type=text]:focus{outline:4px solid color-mix(in srgb,var(--red) 30%,transparent);border-color:var(--red)}
+
+/* 時段格子 */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.slot span{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px}}
+.slot{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;user-select:none;transition:border-color .15s,background .15s,transform .1s}
+.slot:hover{border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+.slot:active{transform:scale(.98)}
+.slot input{width:26px;height:26px;accent-color:var(--red);flex:none;margin:0}
+.slot:has(input:checked){border-color:var(--red);background:var(--red-bg)}
+.slot:has(input:focus-visible){outline:4px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.slot span{display:flex;flex-direction:column;line-height:1.35}
+.slot b{font-size:20px;font-weight:900;white-space:nowrap}
+.slot:has(input:checked) b{color:var(--red)}
+.slot small{color:var(--blue);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slot em{font-style:normal;font-size:15px;color:var(--mute);font-weight:500}
+@media (max-width:640px){.slot{gap:12px;padding:12px 14px;min-height:64px}.slot b{font-size:19px}.slot small{font-size:17px}}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.count{font-size:18px;color:var(--mute);margin-left:auto}
+.count b{color:var(--red);font-size:22px}
+button{font:inherit;font-weight:700;min-height:50px;padding:0 24px;border-radius:12px;border:0;cursor:pointer;font-size:18px}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.ghost:hover{border-color:var(--mute)}
+.primary{background:var(--red);color:#fff;font-size:21px;min-height:60px;padding:0 48px;box-shadow:0 4px 0 var(--red-d)}
+.primary:hover{filter:brightness(1.07)}
+.primary:disabled{opacity:.55;cursor:default}
+button:focus-visible{outline:4px solid color-mix(in srgb,var(--red) 30%,transparent);outline-offset:2px}
+.submit{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-top:2px dashed var(--line);padding-top:26px}
+@media (max-width:600px){.primary{width:100%}.count{margin-left:0;width:100%}}
+
+.msg{font-size:19px;font-weight:700;border-radius:10px}
+.msg:empty{display:none}
+.msg.ok{color:var(--ok);background:var(--ok-bg);padding:10px 16px}
+.msg.err{color:var(--red);background:var(--red-bg);padding:10px 16px}
+.msg.info{color:var(--blue);background:var(--blue-bg);padding:10px 16px}
+.hint{font-size:17px;color:var(--mute);margin:18px 0 0}
+footer{text-align:center;font-size:16px;color:var(--mute);padding:28px 16px 40px}
+@media (prefers-reduced-motion:reduce){.slot{transition:none}.slot:active{transform:none}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="tag"><span class="date">1/7（四）</span><span class="ev">模擬國家課程</span></div>
-  <h1>南崁國中小市長投票<br>選務工作支援時段登記</h1>
-  <p class="lead">請填姓名，並勾選您<strong>可以</strong>幫忙選務工作的下課時段。</p>
-  <p class="note">可複選，哪一節可以就打勾。我們會再統一調整與分配，<strong>勾了七節不代表七節都會排您</strong>，請放心勾選。</p>
+<header class="hero">
+  <div class="hero-in">
+    <div class="tags"><span class="tag">1/7（四）</span><span class="tag o">模擬國家課程</span></div>
+    <h1><small>南崁國中小市長投票</small>選務工作支援時段登記</h1>
+  </div>
+</header>
+
+<main class="card">
+  <p class="lead">請填寫姓名，並勾選您<em class="hl">可以</em>幫忙選務工作的<em class="hl-b">下課時段</em>。</p>
+  <p class="note"><span><mark>可複選</mark>，哪一節可以就打勾。我們會再統一調整與分配，<em class="hl">勾了七節不代表七節都會排您</em>，請放心勾選！</span></p>
 
   <form id="f" autocomplete="off">
     <div class="sec">
-      <label class="f" for="name">姓名</label>
+      <label class="f" for="name"><span class="step">1</span>姓名</label>
       <input id="name" type="text" placeholder="請輸入全名" required maxlength="30">
     </div>
     <div class="sec">
-      <span class="f">可支援的下課時段</span>
+      <div class="f"><span class="step">2</span>可支援的下課時段<span class="sub">（可複選）</span></div>
       <div class="grid" id="slots"></div>
-      <div class="row">
+      <div class="tools">
         <button type="button" class="ghost" id="all">全選</button>
         <button type="button" class="ghost" id="none">清除</button>
+        <span class="count" id="count">已勾選 <b>0</b> 節</span>
       </div>
     </div>
-    <div class="row">
-      <button type="submit" class="primary" id="send">送出</button>
+    <div class="submit">
+      <button type="submit" class="primary" id="send">送出登記</button>
       <span class="msg" id="msg" role="status"></span>
     </div>
-    <p class="hint">要修改：輸入同樣的姓名，會自動帶出您先前的勾選，改好再按「送出」即可更新。</p>
+    <p class="hint">要修改：輸入<em class="hl-b">同樣的姓名</em>，會自動帶出先前的勾選；再次送出就會<em class="hl-b">以最新一次為準</em>。</p>
   </form>
-  <footer>南崁國中 註冊組</footer>
 </main>
+<footer>南崁國中 註冊組</footer>
 
 <script>
 {
@@ -80,10 +137,12 @@ const SLOTS = [
 ];
 const $ = id => document.getElementById(id);
 $('slots').innerHTML = SLOTS.map(([p,t]) =>
-  `<label class="slot"><input type="checkbox" value="${p}"><span><b>第 ${p} 節下課</b><small>${t}${p===4?'（午休）':''}</small></span></label>`).join('');
+  `<label class="slot"><input type="checkbox" value="${p}"><span><b>第 ${p} 節下課</b><small>${t}</small>${p===4?'<em>午餐・午休</em>':''}</span></label>`).join('');
 const boxes = () => [...document.querySelectorAll('#slots input')];
-$('all').onclick = () => boxes().forEach(b => b.checked = true);
-$('none').onclick = () => boxes().forEach(b => b.checked = false);
+const updCount = () => { $('count').innerHTML = `已勾選 <b>${boxes().filter(b=>b.checked).length}</b> 節`; };
+$('slots').addEventListener('change', updCount);
+$('all').onclick = () => { boxes().forEach(b => b.checked = true); updCount(); };
+$('none').onclick = () => { boxes().forEach(b => b.checked = false); updCount(); };
 const msg = (t, c='') => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + c; };
 const ready = GAS_URL.startsWith('https://script.google.com/');
 if (!ready) msg('表單尚未開放', 'err');
@@ -97,7 +156,8 @@ $('name').addEventListener('change', async () => {
     const r = await fetch(GAS_URL + '?name=' + encodeURIComponent(name)).then(r => r.json());
     if (r.found && $('name').value.trim() === name) {
       boxes().forEach(b => b.checked = r.slots.includes(+b.value));
-      msg('已帶出您先前的登記，可修改後再送出');
+      updCount();
+      msg('已帶出您先前的登記，可修改後再送出', 'info');
     }
   } catch (e) {}
 });
@@ -109,7 +169,7 @@ $('f').addEventListener('submit', async e => {
   if (!name) { msg('請填寫姓名', 'err'); $('name').focus(); return; }
   if (!slots.length) { msg('請至少勾選一個時段', 'err'); return; }
   if (!ready) { msg('表單尚未開放', 'err'); return; }
-  $('send').disabled = true; msg('送出中…');
+  $('send').disabled = true; msg('送出中…', 'info');
   try {
     const r = await fetch(GAS_URL, {
       method: 'POST',
